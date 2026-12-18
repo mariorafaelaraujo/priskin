@@ -275,7 +275,7 @@ h3{font-size:20px;font-weight:600}
     background-size:auto var(--foto-h, 337vw);
     background-position:var(--foto-x, -25vw) var(--foto-y, -150px);
     background-color:#3A2C24;            /* mesma cor do degradê, caso a hero passe da foto */
-    /* o botão encosta no pé da tela; a frase de apoio e o "+100" ficam logo abaixo da dobra */
+    /* o botão fica a 20 px do pé da tela; o "+100" fica logo abaixo da dobra */
     min-height:calc(100svh + var(--abaixo, 0px));
   }
   .hero::before{
@@ -993,7 +993,6 @@ h3{font-size:20px;font-weight:600}
             <svg aria-hidden="true"><use href="#i-whats"/></svg>
             Agendar uma Avaliação
           </a>
-          <p class="microtexto">Descubra o que a sua pele realmente precisa.</p>
         </div>
 
         <div class="hero__apoio">
@@ -1956,7 +1955,8 @@ const CONFIG = {
     if (!mq.matches){ ["--ombro","--foto-h","--foto-y","--foto-x","--foto-fim","--abaixo"].forEach(v => hero.style.removeProperty(v)); return; }
     // o que vem depois do botão pode ficar abaixo da dobra: a hero cresce essa altura
     hero.style.removeProperty("--abaixo");
-    const abaixo = texto.getBoundingClientRect().bottom - botao.getBoundingClientRect().bottom - 16;
+    // o botão fica a 20 px do pé da tela (o espaço interno da hero embaixo é 40 px)
+    const abaixo = texto.getBoundingClientRect().bottom - botao.getBoundingClientRect().bottom + 20;
     hero.style.setProperty("--abaixo", Math.max(0, abaixo).toFixed(1) + "px");
     const inicio = pill.getBoundingClientRect().top - hero.getBoundingClientRect().top;
     const ombro = inicio - 4;                       // ombros logo acima do texto
