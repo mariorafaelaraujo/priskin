@@ -265,9 +265,9 @@ h3{font-size:20px;font-weight:600}
 }
 
 /* Celular em pé: o texto fica no pé da tela (o botão sempre aparece sem rolar)
-   e a FOTO se ajusta para os ombros da Priscila ficarem na altura onde o texto começa.
+   e a FOTO se ajusta para a linha do seio da Priscila ficar na altura onde o texto começa.
    O script "Hero no celular" (no final) mede o texto e preenche as variáveis abaixo.
-   Na foto do celular, os ombros ficam a 51,1% da altura e o topo da cabeça a 34,8%. */
+   Na foto do celular, o seio fica a 58,4% da altura, os ombros a 51,1% e o topo da cabeça a 34,8%. */
 @media (max-width:767px) and (orientation:portrait){
   .hero{
     --ombro:calc(106vw - 36px);
@@ -281,15 +281,15 @@ h3{font-size:20px;font-weight:600}
   .hero::before{
     background:linear-gradient(180deg,
       rgba(58,44,36,0) 0,
-      rgba(58,44,36,0) calc(var(--ombro) - var(--foto-h, 337vw) * .028),   /* rosto sem escurecer: o degradê nasce no pescoço */
-      rgba(58,44,36,.06) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 20px),
-      rgba(58,44,36,.18) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 40px),
-      rgba(58,44,36,.33) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 60px),
-      rgba(58,44,36,.48) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 80px),
-      rgba(58,44,36,.6) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 100px),
-      rgba(58,44,36,.72) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 130px),
-      rgba(58,44,36,.82) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 170px),
-      rgba(58,44,36,.9) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 230px),
+      rgba(58,44,36,0) calc(var(--ombro) - var(--foto-h, 337vw) * .101),   /* rosto sem escurecer: o degradê nasce no pescoço */
+      rgba(58,44,36,.06) calc(var(--ombro) - var(--foto-h, 337vw) * .101 + 20px),
+      rgba(58,44,36,.18) calc(var(--ombro) - var(--foto-h, 337vw) * .101 + 40px),
+      rgba(58,44,36,.33) calc(var(--ombro) - var(--foto-h, 337vw) * .101 + 60px),
+      rgba(58,44,36,.48) calc(var(--ombro) - var(--foto-h, 337vw) * .101 + 80px),
+      rgba(58,44,36,.6) calc(var(--ombro) - var(--foto-h, 337vw) * .101 + 100px),
+      rgba(58,44,36,.72) calc(var(--ombro) - var(--foto-h, 337vw) * .101 + 130px),
+      rgba(58,44,36,.82) calc(var(--ombro) - var(--foto-h, 337vw) * .101 + 170px),
+      rgba(58,44,36,.9) calc(var(--ombro) - var(--foto-h, 337vw) * .101 + 230px),
       rgba(58,44,36,1) calc(var(--foto-fim) - 40px),
       rgba(58,44,36,1) 100%);
   }
@@ -1940,13 +1940,14 @@ const CONFIG = {
   medir();
   requestAnimationFrame(quadro);
 })();
-/* ---------- Hero no celular: ombros da Priscila na linha onde o texto começa ---------- */
+/* ---------- Hero no celular: linha do seio da Priscila onde o texto começa ---------- */
 (function(){
   const hero = document.querySelector(".hero");
   const pill = document.querySelector(".hero .pill");
   if (!hero || !pill) return;
   const mq = window.matchMedia("(max-width:767px) and (orientation:portrait)");
-  const OMBRO = .511, CABECA = .348;  // posição dos ombros e do topo da cabeça na foto (0 a 1)
+  // linha onde o texto começa: altura do seio da Priscila na foto (os ombros ficam a .511), e topo da cabeça (0 a 1)
+  const OMBRO = .584, CABECA = .348;
   const PROP = 1510 / 2454;           // largura ÷ altura da foto do celular
   const CENTRO = .39;                 // centro da Priscila na largura da foto (0 a 1)
   const botao = hero.querySelector(".btn--hero");
