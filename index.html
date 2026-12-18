@@ -256,6 +256,8 @@ h3{font-size:20px;font-weight:600}
   .hero__topo{padding:16px 0}
   .logo__img{height:72px}
   .hero .pill{margin-bottom:8px}
+  .hero h1,.hero__sub{text-shadow:0 1px 2px rgba(40,30,24,.45),0 2px 14px rgba(40,30,24,.45)}
+  .hero h1 .destaque{text-shadow:none;filter:drop-shadow(0 1px 2px rgba(40,30,24,.5)) drop-shadow(0 2px 10px rgba(40,30,24,.4))}
   .hero__sub{font-size:16px;margin-top:8px}
   .hero .cta{margin-top:24px;gap:8px}
   .hero__apoio{margin-top:16px}
@@ -279,10 +281,15 @@ h3{font-size:20px;font-weight:600}
   .hero::before{
     background:linear-gradient(180deg,
       rgba(58,44,36,0) 0,
-      rgba(58,44,36,0) calc(var(--ombro) - 36px),   /* rosto e pescoço sem escurecer */
-      rgba(58,44,36,.58) calc(var(--ombro) + 14px),
-      rgba(58,44,36,.8) calc(var(--ombro) + 90px),
-      rgba(58,44,36,.9) calc(var(--ombro) + 190px),
+      rgba(58,44,36,0) calc(var(--ombro) - var(--foto-h, 337vw) * .028),   /* rosto sem escurecer: o degradê nasce no pescoço */
+      rgba(58,44,36,.06) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 20px),
+      rgba(58,44,36,.18) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 40px),
+      rgba(58,44,36,.33) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 60px),
+      rgba(58,44,36,.48) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 80px),
+      rgba(58,44,36,.6) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 100px),
+      rgba(58,44,36,.72) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 130px),
+      rgba(58,44,36,.82) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 170px),
+      rgba(58,44,36,.9) calc(var(--ombro) - var(--foto-h, 337vw) * .028 + 230px),
       rgba(58,44,36,1) calc(var(--foto-fim) - 40px),
       rgba(58,44,36,1) 100%);
   }
@@ -841,6 +848,13 @@ h3{font-size:20px;font-weight:600}
   background:var(--ouro),linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
   -webkit-background-clip:text,padding-box;background-clip:text,padding-box;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.18);
+}
+/* Celular em pé: o selo da hero fica sobre o jaleco branco, então o vidro é mais escuro para o dourado aparecer */
+@media (max-width:767px) and (orientation:portrait){
+  .hero .pill{
+    background:var(--ouro),linear-gradient(135deg,rgba(58,44,36,.78),rgba(58,44,36,.6));
+    -webkit-background-clip:text,padding-box;background-clip:text,padding-box;
+  }
 }
 
 /* Seções escuras: brilhos dourados ao fundo para o vidro ganhar profundidade */
