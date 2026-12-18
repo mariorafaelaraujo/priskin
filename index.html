@@ -279,9 +279,10 @@ h3{font-size:20px;font-weight:600}
   .hero::before{
     background:linear-gradient(180deg,
       rgba(58,44,36,0) 0,
-      rgba(58,44,36,0) calc(var(--ombro) - 150px),
-      rgba(58,44,36,.62) var(--ombro),
-      rgba(58,44,36,.88) calc(var(--ombro) + 190px),
+      rgba(58,44,36,0) calc(var(--ombro) - 36px),   /* rosto e pescoço sem escurecer */
+      rgba(58,44,36,.58) calc(var(--ombro) + 14px),
+      rgba(58,44,36,.8) calc(var(--ombro) + 90px),
+      rgba(58,44,36,.9) calc(var(--ombro) + 190px),
       rgba(58,44,36,1) calc(var(--foto-fim) - 40px),
       rgba(58,44,36,1) 100%);
   }
